@@ -21,7 +21,7 @@ ROOT_DIR = Path(__file__).resolve().parent.parent
 if str(ROOT_DIR) not in sys.path:
     sys.path.insert(0, str(ROOT_DIR))
 
-import ddns_updater  # noqa: E402
+import ddns_updater
 
 
 class TestNetworkPrimitives(unittest.TestCase):
@@ -73,9 +73,8 @@ class TestNetworkPrimitives(unittest.TestCase):
             "ZZ:00:00:00:00:01",
             "1234",
         ):
-            with self.subTest(mac=bad):
-                with self.assertRaises(ValueError):
-                    ddns_updater.normalize_mac(bad)
+            with self.subTest(mac=bad), self.assertRaises(ValueError):
+                ddns_updater.normalize_mac(bad)
 
     def test_parse_ipv6_strips_zone_id(self) -> None:
         self.assertEqual(
@@ -190,24 +189,26 @@ class TestConfigValidation(unittest.TestCase):
 
     def test_interval_too_small_or_bool_raises(self) -> None:
         for bad_interval in (10, True):
-            with self.subTest(interval=bad_interval):
-                with tempfile.TemporaryDirectory() as tmpdir:
-                    path = self._write_config(
-                        Path(tmpdir),
-                        {
-                            "interface": "Wi-Fi",
-                            "expected_gateway": "fe80::1",
-                            "interval_seconds": bad_interval,
-                            "devices": [
-                                {
-                                    "name": "lab-host",
-                                    "mac": "02:00:00:00:00:01",
-                                }
-                            ],
-                        },
-                    )
-                    with self.assertRaises(ValueError):
-                        ddns_updater.load_config(path)
+            with (
+                self.subTest(interval=bad_interval),
+                tempfile.TemporaryDirectory() as tmpdir,
+            ):
+                path = self._write_config(
+                    Path(tmpdir),
+                    {
+                        "interface": "Wi-Fi",
+                        "expected_gateway": "fe80::1",
+                        "interval_seconds": bad_interval,
+                        "devices": [
+                            {
+                                "name": "lab-host",
+                                "mac": "02:00:00:00:00:01",
+                            }
+                        ],
+                    },
+                )
+                with self.assertRaises(ValueError):
+                    ddns_updater.load_config(path)
 
     def test_resolve_default_config_prefers_local(self) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:

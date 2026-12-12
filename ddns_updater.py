@@ -313,10 +313,8 @@ def load_config(path: Path) -> dict[str, Any]:
 
         raw_domain = device.get("duckdns_domain", "")
         if not isinstance(raw_domain, str):
-            raise ValueError("duckdns_domain must be a string")
-        domain = raw_domain.strip().lower()
-        if domain.endswith(".duckdns.org"):
-            domain = domain[: -len(".duckdns.org")]
+            raise TypeError("duckdns_domain must be a string")
+        domain = raw_domain.strip().lower().removesuffix(".duckdns.org")
 
         if domain and (
             not _SUBDOMAIN_RE.fullmatch(domain) or domain in seen_domains
@@ -328,7 +326,7 @@ def load_config(path: Path) -> dict[str, Any]:
 
         publish = device.get("publish", False)
         if not isinstance(publish, bool):
-            raise ValueError("publish must be true or false")
+            raise TypeError("publish must be true or false")
         if publish and not domain:
             raise ValueError("Publishing device needs a DuckDNS subdomain")
         device["publish"] = publish

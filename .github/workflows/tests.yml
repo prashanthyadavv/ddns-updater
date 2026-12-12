@@ -12,8 +12,8 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        os: [ubuntu-latest, windows-latest]
-        python-version: ["3.9", "3.11", "3.12"]
+        os: [ubuntu-24.04, windows-latest]
+        python-version: ["3.11", "3.12", "3.13"]
 
     steps:
       - name: Check out repository
@@ -31,7 +31,7 @@ jobs:
         run: python -m compileall -q ddns_updater.py tests
 
       - name: Run Ruff lint check
-        if: matrix.os == 'ubuntu-latest' && matrix.python-version == '3.12'
+        if: matrix.os == 'ubuntu-24.04' && matrix.python-version == '3.12'
         run: |
           pip install --quiet ruff
           ruff check ddns_updater.py tests
