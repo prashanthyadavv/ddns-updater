@@ -1,4 +1,4 @@
-"""Adaptive DDNS Updater (v0.1.2): Lightweight Windows LAN IPv6 DDNS prototype.
+"""Adaptive DDNS Updater (v0.1.1): Lightweight Windows LAN IPv6 DDNS prototype.
 
 One updater. Multiple devices. Minimal resources.
 Requires Python 3.11+ recommended (3.9+ compatible) and Windows PowerShell
@@ -23,7 +23,7 @@ from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import urlopen
 
-__version__ = "0.1.2"
+__version__ = "0.1.1"
 
 GLOBAL_UNICAST_RANGE = ipaddress.IPv6Network("2000::/3")
 DOCUMENTATION_PREFIX = ipaddress.IPv6Network("2001:db8::/32")

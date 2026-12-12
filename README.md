@@ -51,7 +51,7 @@ flowchart LR
 - **Network Printers & Lab Gear:** Track local EUI-64 devices and verify they are online before publishing DNS.
 - **IoT & Embedded Nodes:** Monitor low-resource devices that cannot run their own TLS/DDNS clients.
 
-## Currently Validated Features (`v0.1.2`)
+## Currently Validated Features (`v0.1.1`)
 
 - Automatic preferred global `/64` IPv6 prefix detection on Windows (`NetTCPIP` PowerShell module), filtering out non-public special-purpose ranges.
 - Expected link-local gateway and route-priority verification (`::/0` check; accidental-network safeguard, not cryptographic authentication).
@@ -184,7 +184,7 @@ See [`config.example.json`](config.example.json) and [docs/CONFIGURATION.md](doc
 With the default `config.example.json` (where `"publish": false` on both devices), running `python ddns_updater.py` produces:
 
 ```text
-Adaptive DDNS Updater 0.1.2 | DRY RUN (no DNS writes)
+Adaptive DDNS Updater 0.1.1 | DRY RUN (no DNS writes)
 [21:15:04] Prefix: 2001:db8:abcd:1::/64
   Cached link-local neighbors (not a complete inventory):
     020000000001  fe80::ff:fe00:1  Reachable
