@@ -625,13 +625,18 @@ def build_parser(default_config: Path) -> argparse.ArgumentParser:
     return parser
 
 
+def is_windows() -> bool:
+    """Return True when running on Windows."""
+    return os.name == "nt"
+
+
 def main(argv: list[str] | None = None) -> int:
     """CLI entrypoint returning a process exit code."""
     base_dir = Path(__file__).resolve().parent
     parser = build_parser(resolve_default_config(base_dir))
     args = parser.parse_args(argv)
 
-    if os.name != "nt":
+    if not is_windows():
         parser.error(
             "This prototype requires Windows with the NetTCPIP PowerShell module"
         )
