@@ -1,0 +1,19 @@
+{
+  "interface": "Wi-Fi",
+  "expected_gateway": "fe80::1",
+  "interval_seconds": 60,
+  "devices": [
+    {
+      "name": "lab-host-01",
+      "mac": "02-00-00-00-00-01",
+      "duckdns_domain": "",
+      "publish": false
+    },
+    {
+      "name": "nvr-lab-01",
+      "mac": "02-00-00-00-00-02",
+      "duckdns_domain": "your-test-subdomain",
+      "publish": false
+    }
+  ]
+}
