@@ -605,10 +605,10 @@ class TestCycleOrchestration(unittest.TestCase):
         self.assertTrue(ok)
         mock_verify.assert_called_once_with("lab-host", self.addr)
 
-    @patch("ddns_updater.os.name", "nt")
+    @patch("ddns_updater.is_windows", return_value=True)
     @patch("ddns_updater.run_cycle", return_value=False)
     def test_main_exits_nonzero_on_failed_dns_update(
-        self, mock_cycle: MagicMock
+        self, mock_cycle: MagicMock, mock_is_windows: MagicMock
     ) -> None:
         with tempfile.TemporaryDirectory() as tmpdir:
             cfg_path = Path(tmpdir) / "config.json"
