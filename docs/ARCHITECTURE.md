@@ -34,12 +34,12 @@ sequenceDiagram
 
 ## Safety Gates
 
-1. **Gateway Gate:** Aborts the entire cycle if `expected_gateway` is not present in `::/0`.
-2. **Prefix Uniqueness Gate:** Aborts if zero or multiple preferred on-link global `/64` prefixes exist.
+1. **Gateway & Route-Priority Gate:** Aborts the cycle if `expected_gateway` is not an active, highest-priority default route (`::/0`).
+2. **Prefix Uniqueness & Routability Gate:** Filters for globally routable unicast `/64` prefixes (excluding special-purpose ranges) and aborts if zero or multiple preferred on-link prefixes exist.
 3. **NDP Freshness Gate:** Retries up to 3 times (`NDP_RETRY_ATTEMPTS = 3`) with a 3-second wait (`NDP_RETRY_DELAY_SECONDS = 3`) and requires `State == "Reachable"` with a matching MAC address.
-4. **Mid-Cycle Prefix Stability Gate:** Re-checks the prefix after probing; if the prefix changed mid-discovery, aborts and retries next cycle.
+4. **Mid-Cycle & Pre-Write Stability Gates:** Re-checks the prefix after probing and again immediately before each DuckDNS write; if the prefix or gateway changed, aborts without writing stale DNS records.
 5. **Opt-In Write Gate:** Requires both `"publish": true` per device and `--apply` on the CLI.
-6. **Hourly Reconciliation Cache:** Stores `(address, monotonic_timestamp)` per subdomain in memory and skips redundant DuckDNS requests if the address is unchanged within 3,600 seconds.
+6. **Hourly Reconciliation & Backoff:** Stores `(address, monotonic_timestamp)` per subdomain in memory (skipping unchanged requests within 3,600s) and applies bounded exponential backoff (`30s`–`900s`) for transient failures while stopping on authentication errors.
 
 ## Related Documents
 

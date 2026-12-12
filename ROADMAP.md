@@ -1,6 +1,6 @@
 # Roadmap
 
-This roadmap tracks the evolution of **Adaptive DDNS Updater** (`ddns-updater`) from its validated Windows prototype (`v0.1.1`) toward a cross-platform connectivity manager.
+This roadmap tracks the evolution of **Adaptive DDNS Updater** (`ddns-updater`) from its validated Windows prototype toward a cross-platform connectivity manager.
 
 | Status | Meaning |
 | :--- | :--- |
@@ -10,43 +10,51 @@ This roadmap tracks the evolution of **Adaptive DDNS Updater** (`ddns-updater`) 
 
 ---
 
-## v0.1.1 — Current Working Prototype (`Completed` / `Partially Validated`)
+## v0.1.1 — Initial Prototype (`Completed`)
 
-- [x] Windows `NetTCPIP` snapshot collection (`Get-NetAdapter`, `Get-NetIPAddress`, `Get-NetRoute`, `Get-NetNeighbor`).
-- [x] Expected link-local gateway verification (`::/0` check).
-- [x] Single preferred on-link global `/64` prefix selection.
-- [x] Modified EUI-64 IPv6 address reconstruction and MAC normalization.
-- [x] Active ICMPv6 probing with NDP `Reachable` verification and retry loop.
-- [x] Explicit opt-in DuckDNS `AAAA` updates (`ipv6=` parameter) using stdlib `urllib`.
+- [x] Windows `NetTCPIP` snapshot collection, gateway check, `/64` prefix selection, Modified EUI-64 reconstruction, NDP retry verification, and DuckDNS `AAAA` updates.
 - [x] Offline unit test suite with mocked network snapshots and HTTP responses.
-- [~] Live prefix-change recovery and multi-hour `--watch` stability (partially validated).
 
-## v0.1.2 — Reliability & Monitoring (`Planned`)
+## v0.1.2 — Reliability & Security Hardening (`Completed`)
 
-- [ ] Structured logging and backoff during transient network outages in `--watch` mode.
-- [ ] External connectivity monitoring hooks.
+- [x] Meaningful non-zero process exit codes on failed DNS updates.
+- [x] Secret redaction for `URLError` reasons and unexpected HTTP response bodies.
+- [x] Pre-write interface, gateway, and prefix revalidation immediately before DNS updates.
+- [x] Bounded exponential backoff for transient errors/rate limits and separate handling for authentication errors.
+- [x] Route-priority metric check in gateway validation and stricter globally routable IPv6 filtering.
+- [x] Optional post-update `AAAA` DNS resolution verification (`--verify-dns`).
+- [~] Multi-hour `--watch` stability and live prefix-change recovery (partially validated; requires live testing).
 
-## v0.2.0 — Cross-Platform Discovery & Integrations (`Planned`)
+## v0.2.0 — Automatic Device Discovery & Registration (`Planned`)
 
-- [ ] Linux and OpenWrt discovery backends (`ip -6 addr`, `ip -6 route`, `ip -6 neigh`).
-- [ ] Advanced IPv4 and IPv6 device discovery.
+- [ ] Automatic LAN device discovery and interactive registration into `config.local.json`.
 - [ ] ONVIF and ISAPI device discovery integrations for cameras/NVRs.
 
-## v0.3.0 — Multiple DNS Providers (`Planned`)
+## v0.3.0 — Linux & OpenWrt Support (`Planned`)
+
+- [ ] Linux and OpenWrt discovery backends (`ip -6 addr`, `ip -6 route`, `ip -6 neigh`).
+
+## v0.4.0 — Multiple DNS Providers (`Planned`)
 
 - [ ] Pluggable DNS provider interface beyond DuckDNS (e.g., Cloudflare, Dynu, custom webhooks).
 
-## v0.4.0 — Router Firewall Synchronization & Dashboard (`Planned`)
+## v0.5.0 — Router Firewall Management (`Planned`)
 
 - [ ] Explicit, authorized router firewall rule synchronization (e.g., OpenWrt).
-- [ ] Lightweight local configuration dashboard.
 - [ ] Strict policy: newly discovered devices are **never** exposed automatically.
 
-## v0.5.0 — Embedded & Legacy Connectivity (`Planned`)
+## v0.6.0 — ESP32 Firmware (`Planned`)
 
-- [ ] ESP32 embedded firmware for low-resource, always-on LAN monitoring.
-- [ ] Optional IPv6-to-IPv4 proxying for legacy IPv4-only clients.
+- [ ] Embedded ESP32 firmware for low-resource, always-on LAN monitoring.
 
-## v1.0.0 — Stable Release (`Planned`)
+## v0.7.0 — Local Configuration Dashboard (`Planned`)
+
+- [ ] Lightweight local configuration dashboard.
+
+## v0.8.0 — Legacy IPv4 Device Support (`Planned`)
+
+- [ ] Optional IPv6-to-IPv4 proxying and legacy IPv4 device support.
+
+## v1.0.0 — Stable, Tested Release (`Planned`)
 
 - [ ] Cross-platform compatibility, security audit, and long-running soak validation.

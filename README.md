@@ -5,7 +5,7 @@
 [![Tests](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml/badge.svg)](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Dependencies: None](https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-brightgreen)
-![Status: v0.1.1 Prototype](https://img.shields.io/badge/status-v0.1.1%20prototype-orange)
+![Status: v0.1.2 Prototype](https://img.shields.io/badge/status-v0.1.2%20prototype-orange)
 
 ---
 
@@ -51,15 +51,17 @@ flowchart LR
 - **Network Printers & Lab Gear:** Track local EUI-64 devices and verify they are online before publishing DNS.
 - **IoT & Embedded Nodes:** Monitor low-resource devices that cannot run their own TLS/DDNS clients.
 
-## Currently Validated Features (`v0.1.1`)
+## Currently Validated Features (`v0.1.2`)
 
-- Automatic preferred global `/64` IPv6 prefix detection on Windows (`NetTCPIP` PowerShell module).
-- Expected link-local gateway verification (`::/0` check).
+- Automatic preferred global `/64` IPv6 prefix detection on Windows (`NetTCPIP` PowerShell module), filtering out non-public special-purpose ranges.
+- Expected link-local gateway and route-priority verification (`::/0` check; accidental-network safeguard, not cryptographic authentication).
 - IPv6 neighbor-table discovery and MAC-based address verification.
 - Modified EUI-64 IPv6 address reconstruction.
 - NDP verification retry mechanism (3 attempts with 3-second wait).
-- Successful verification of six registered network devices, including an NVR.
-- DuckDNS `AAAA` integration (`ipv6=` parameter) with hourly in-memory reconciliation caching.
+- Pre-write interface, gateway, and prefix revalidation immediately before DNS updates.
+- Successful verification of six registered network devices, including an NVR (`v0.1.1`).
+- DuckDNS `AAAA` integration (`ipv6=` parameter) with hourly in-memory reconciliation caching, bounded exponential backoff for transient errors/rate limits, and non-zero exit codes on update failure.
+- Optional post-update DNS `AAAA` resolution check (`--verify-dns`).
 - Safe-by-default **Dry Run** mode and explicit `--apply` DNS write mode.
 - Zero third-party Python runtime dependencies.
 
@@ -171,6 +173,7 @@ See [`config.example.json`](config.example.json) and [docs/CONFIGURATION.md](doc
 | :--- | :--- |
 | `python ddns_updater.py` | Run one discovery and verification cycle in **dry-run** mode |
 | `python ddns_updater.py --apply` | Run one cycle and update DuckDNS for `"publish": true` devices |
+| `python ddns_updater.py --apply --verify-dns` | Update DuckDNS and verify `AAAA` resolution afterward |
 | `python ddns_updater.py --watch` | Continuously monitor in dry-run mode until `Ctrl+C` |
 | `python ddns_updater.py --watch --apply` | Continuously monitor and update DuckDNS when addresses change |
 | `python ddns_updater.py --config path\to\file.json` | Use a specific configuration file |
@@ -181,7 +184,7 @@ See [`config.example.json`](config.example.json) and [docs/CONFIGURATION.md](doc
 With the default `config.example.json` (where `"publish": false` on both devices), running `python ddns_updater.py` produces:
 
 ```text
-Adaptive DDNS Updater 0.1.1 | DRY RUN (no DNS writes)
+Adaptive DDNS Updater 0.1.2 | DRY RUN (no DNS writes)
 [21:15:04] Prefix: 2001:db8:abcd:1::/64
   Cached link-local neighbors (not a complete inventory):
     020000000001  fe80::ff:fe00:1  Reachable
