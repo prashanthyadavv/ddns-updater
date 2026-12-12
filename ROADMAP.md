@@ -10,20 +10,16 @@ This roadmap tracks the evolution of **Adaptive DDNS Updater** (`ddns-updater`) 
 
 ---
 
-## v0.1.1 — Initial Prototype (`Completed`)
+## v0.1.1 — Current Working Prototype (`Completed` / `Partially Validated`)
 
-- [x] Windows `NetTCPIP` snapshot collection, gateway check, `/64` prefix selection, Modified EUI-64 reconstruction, NDP retry verification, and DuckDNS `AAAA` updates.
-- [x] Offline unit test suite with mocked network snapshots and HTTP responses.
-
-## v0.1.2 — Reliability & Security Hardening (`Completed`)
-
-- [x] Meaningful non-zero process exit codes on failed DNS updates.
-- [x] Secret redaction for `URLError` reasons and unexpected HTTP response bodies.
-- [x] Pre-write interface, gateway, and prefix revalidation immediately before DNS updates.
-- [x] Bounded exponential backoff for transient errors/rate limits and separate handling for authentication errors.
-- [x] Route-priority metric check in gateway validation and stricter globally routable IPv6 filtering.
-- [x] Optional post-update `AAAA` DNS resolution verification (`--verify-dns`).
+- [x] Windows `NetTCPIP` snapshot collection, gateway & route-priority check, `/64` prefix selection, Modified EUI-64 reconstruction, NDP retry verification, and DuckDNS `AAAA` updates.
+- [x] Meaningful non-zero process exit codes, secret redaction, pre-write prefix revalidation, bounded exponential backoff, and optional `--verify-dns` resolution check.
+- [x] Offline unit test suite (30 tests) with mocked network snapshots and HTTP responses.
 - [~] Multi-hour `--watch` stability and live prefix-change recovery (partially validated; requires live testing).
+
+## v0.1.2 — Monitoring & Diagnostics (`Planned`)
+
+- [ ] Structured rotating log files and external connectivity monitoring hooks.
 
 ## v0.2.0 — Automatic Device Discovery & Registration (`Planned`)
 
