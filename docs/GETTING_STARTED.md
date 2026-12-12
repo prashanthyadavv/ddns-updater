@@ -4,7 +4,7 @@ This guide walks a beginner through setting up **Adaptive DDNS Updater** on Wind
 
 ## 1. Check Prerequisites
 
-Open PowerShell and confirm Python 3.9+ is installed:
+Open PowerShell and confirm Python 3.11+ (recommended) is installed:
 
 ```powershell
 python --version

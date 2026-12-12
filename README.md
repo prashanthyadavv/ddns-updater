@@ -3,7 +3,7 @@
 > **One updater. Multiple devices. Minimal resources.**
 
 [![Tests](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml/badge.svg)](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml)
-![Python 3.9+](https://img.shields.io/badge/python-3.9%2B-blue)
+![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Dependencies: None](https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-brightgreen)
 ![Status: v0.1.1 Prototype](https://img.shields.io/badge/status-v0.1.1%20prototype-orange)
 
@@ -11,7 +11,9 @@
 
 ## What Is Adaptive DDNS Updater?
 
-**Adaptive DDNS Updater** is a lightweight, hardware-independent Dynamic DNS (DDNS) tool for home and IoT networks. It detects your router's active IPv6 prefix, verifies which registered devices are actually reachable on your local network, and updates their DNS records automatically—without routing or proxying your application traffic.
+**Adaptive DDNS Updater** is a lightweight, hardware-independent Dynamic DNS (DDNS) tool for home and IoT networks. In `v0.1.1`, it runs on Windows to detect your router's active IPv6 `/64` prefix, verify **registered Modified EUI-64-compatible devices** via local Neighbor Discovery (NDP), and update their DuckDNS `AAAA` records—without routing or proxying your application traffic.
+
+> **Scope of `v0.1.1`:** This prototype verifies **pre-registered, EUI-64-compatible devices on Windows** rather than performing universal automatic device discovery across all LAN hosts.
 
 ## What Problem Does It Solve?
 
@@ -78,7 +80,7 @@ See [ROADMAP.md](ROADMAP.md) for the milestone breakdown.
 ## Prerequisites
 
 - **Windows 10 or Windows 11** (with PowerShell 5.1+ and the built-in `NetTCPIP` module).
-- **Python 3.9 or newer** (`python --version`).
+- **Python 3.11 or newer** recommended (`python --version`; tested in CI on Python 3.11, 3.12, and 3.13).
 - A **DuckDNS** account and subdomain (only if you plan to publish DNS records).
 - Native IPv6 connectivity on your local router/ISP.
 
@@ -161,6 +163,8 @@ See [`config.example.json`](config.example.json) and [docs/CONFIGURATION.md](doc
    Resolve-DnsName your-test-subdomain.duckdns.org -Type AAAA
    ```
 
+> **DuckDNS IPv4 (`A` record) note:** `ddns_updater.py` sends `ipv6=` and omits `ip=`. Per the DuckDNS API specification, omitting `ip=` causes DuckDNS to auto-detect your updater host's outbound IPv4 address and update the subdomain's `A` record alongside `AAAA`. Use a dedicated subdomain for IPv6-only targets if you do not want an existing `A` record modified.
+
 ## Available Commands
 
 | Command | Description |
@@ -174,6 +178,8 @@ See [`config.example.json`](config.example.json) and [docs/CONFIGURATION.md](doc
 
 ## Expected Terminal Output
 
+With the default `config.example.json` (where `"publish": false` on both devices), running `python ddns_updater.py` produces:
+
 ```text
 Adaptive DDNS Updater 0.1.1 | DRY RUN (no DNS writes)
 [21:15:04] Prefix: 2001:db8:abcd:1::/64
@@ -182,8 +188,21 @@ Adaptive DDNS Updater 0.1.1 | DRY RUN (no DNS writes)
   lab-host-01: 2001:db8:abcd:1:0:ff:fe00:1 | VERIFIED (local NDP)
     DNS publishing disabled for this device
   nvr-lab-01: 2001:db8:abcd:1:0:ff:fe00:2 | VERIFIED (local NDP)
+    DNS publishing disabled for this device
+```
+
+Once you set `"publish": true` on `nvr-lab-01` (with `"duckdns_domain": "your-test-subdomain"`), a dry run prints:
+
+```text
+  nvr-lab-01: 2001:db8:abcd:1:0:ff:fe00:2 | VERIFIED (local NDP)
     DRY RUN: would update your-test-subdomain.duckdns.org
 ```
+
+## Firewall & Reachability Limitations
+
+- **Local verification ≠ external reachability:** `VERIFIED (local NDP)` only confirms that the device responded on your local LAN with a matching MAC address. It does **not** test whether the device is reachable from the internet.
+- **Router IPv6 firewall:** Updating a DNS `AAAA` record does **not** open ports on your router. Most home routers block unsolicited inbound IPv6 traffic by default; external access requires a manually configured router firewall exception (automatic firewall synchronization is planned for a future release).
+- **EUI-64 & Windows-only (`v0.1.1`):** Universal automatic device discovery is not implemented. Devices using randomized/privacy IPv6 addresses (RFC 8981) cannot be reconstructed from MAC addresses alone.
 
 ## Troubleshooting
 

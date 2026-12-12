@@ -4,7 +4,7 @@ Thank you for considering contributing to **Adaptive DDNS Updater** (`ddns-updat
 
 ## Development Philosophy
 
-- **Minimal resources & zero unnecessary dependencies:** Core Python code should stick to the Python 3.9+ standard library.
+- **Minimal resources & zero unnecessary dependencies:** Core Python code should stick to the Python standard library (Python 3.11+ recommended, tested in CI on 3.11–3.13).
 - **Safety first:** Never auto-publish newly discovered devices or bypass gateway/NDP verification checks.
 - **Manage connectivity, not traffic:** Keep focus on discovery, verification, DNS updates, and eventually authorized firewall rules—without proxying application traffic unnecessarily.
 

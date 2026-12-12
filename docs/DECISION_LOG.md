@@ -8,7 +8,7 @@
 ## 2. Python Standard Library Only (`urllib` over `requests`)
 
 - **Decision:** Use `urllib.request.urlopen` and `ssl.create_default_context()` instead of third-party HTTP libraries (`requests`, `httpx`).
-- **Reasoning:** Beginners can clone and run `ddns_updater.py` with Python 3.9+ without creating virtual environments or installing external packages. It also eliminates third-party supply-chain surface.
+- **Reasoning:** Beginners can clone and run `ddns_updater.py` with Python 3.11+ without creating virtual environments or installing external packages. It also eliminates third-party supply-chain surface.
 
 ## 3. Dry-Run by Default (`--apply` Required for DNS Writes)
 

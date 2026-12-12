@@ -1,7 +1,7 @@
 """Adaptive DDNS Updater (v0.1.1): Lightweight Windows LAN IPv6 DDNS prototype.
 
 One updater. Multiple devices. Minimal resources.
-Requires Python 3.9+ and Windows PowerShell NetTCPIP (zero third-party packages).
+Requires Python 3.11+ recommended (3.9+ compatible) and Windows PowerShell NetTCPIP (zero third-party packages).
 """
 
 from __future__ import annotations
