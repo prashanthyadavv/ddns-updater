@@ -5,7 +5,7 @@
 [![Tests](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml/badge.svg)](https://github.com/prashanthyadavv/ddns-updater/actions/workflows/tests.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11%2B-blue)
 ![Dependencies: None](https://img.shields.io/badge/dependencies-none%20(stdlib%20only)-brightgreen)
-![Status: v0.1.2 Prototype](https://img.shields.io/badge/status-v0.1.2%20prototype-orange)
+![Status: v0.1.1 Prototype](https://img.shields.io/badge/status-v0.1.1%20prototype-orange)
 
 ---
 
